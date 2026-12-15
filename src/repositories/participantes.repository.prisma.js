@@ -1,6 +1,15 @@
 import { prisma } from '../config/database.js';
-// BÔNUS — REPOSITÓRIO de Participante.
-// Métodos: buscarPorId(id), buscarPorEmail(email), criar({ nome, email }).
+
 export class ParticipantesRepositoryPrisma {
-  // TODO: implemente os métodos.
+  async buscarPorId(id) {
+    return prisma.participante.findUnique({ where: { id } });
+  }
+
+  async buscarPorEmail(email) {
+    return prisma.participante.findUnique({ where: { email } });
+  }
+
+  async criar({ nome, email }) {
+    return prisma.participante.create({ data: { nome, email } });
+  }
 }
